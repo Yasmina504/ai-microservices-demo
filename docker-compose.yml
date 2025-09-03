@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  go-genai:
+    build:
+      context: ./go-genai
+      dockerfile: Dockerfile
+    ports:
+      - "9100:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+
+  python-genai:
+    build:
+      context: ./python-genai
+      dockerfile: Dockerfile
+    ports:
+      - "9101:8080"
+    environment:
+      - PORT=8080
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    
+  node-genai:
+    build:
+      context: ./node-genai
+      dockerfile: Dockerfile
+    ports:
+      - "9102:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+
